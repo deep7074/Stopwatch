@@ -1,1 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
 
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Next Level Modern Clock, Calendar &amp; Stopwatch</title>
+  <link href="https://fonts.googleapis.com/css?family=Roboto+Mono:400,500,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.6.3/css/font-awesome.min.css">
+  <link rel="stylesheet" href="Watch.css">
+</head>
+
+<body>
+  <!-- Mode Switcher -->
+  <div class="mode-switcher" role="tablist" aria-label="Watch Mode">
+    <button class="mode-btn active" id="btn-mode-clock" type="button" role="tab" aria-selected="true">CLOCK</button>
+    <button class="mode-btn" id="btn-mode-stopwatch" type="button" role="tab" aria-selected="false">STOPWATCH</button>
+  </div>
+
+  <!-- Main Concentric Stage -->
+  <div class="watch-stage" id="watch-stage">
+    <!-- Stopwatch Concentric Progress Rings -->
+    <div class="sw-rings-wrapper" id="sw-rings-wrapper" aria-hidden="true">
+      <svg class="sw-rings-svg" viewBox="0 0 460 460">
+        <!-- Outer Track & Arc (Seconds: 0-60s) -->
+        <circle class="sw-ring-track" cx="230" cy="230" r="212"></circle>
+        <circle class="sw-ring-progress sw-ring-sec" id="sw-arc-sec" cx="230" cy="230" r="212"></circle>
+
+        <!-- Middle Track & Arc (Minutes: 0-60m) -->
+        <circle class="sw-ring-track" cx="230" cy="230" r="163"></circle>
+        <circle class="sw-ring-progress sw-ring-min" id="sw-arc-min" cx="230" cy="230" r="163"></circle>
+
+        <!-- Inner Track & Arc (Laps: 0-20 laps cycle) -->
+        <circle class="sw-ring-track" cx="230" cy="230" r="113"></circle>
+        <circle class="sw-ring-progress sw-ring-lap" id="sw-arc-lap" cx="230" cy="230" r="113"></circle>
+      </svg>
+      <div class="sw-ring-label sw-lbl-sec" id="sw-lbl-sec">SECONDS</div>
+      <div class="sw-ring-label sw-lbl-min" id="sw-lbl-min">MINUTES</div>
+      <div class="sw-ring-label sw-lbl-lap" id="sw-lbl-lap">0 LAPS</div>
+    </div>
+
+    <!-- Outer Day Dial (450px) -->
+    <div class="day-dial clock-element">
+      <div class="ring-back"></div>
+      <div class="ring" id="r3">
+        <h1 class="day-preview">DAY</h1>
+        <h2 class="day-text">01 02 03 04 05 06 07 08 09 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31</h2>
+      </div>
+    </div>
+
+    <!-- Middle Month Dial (350px) -->
+    <div class="month-dial clock-element">
+      <div class="ring-back"></div>
+      <div class="ring" id="r2">
+        <h1 class="month-preview">MONTH</h1>
+        <h2 class="month-text">JAN FEB MAR APR MAY JUN JUL AUG SEP OCT NOV DEC</h2>
+      </div>
+    </div>
+
+    <!-- Inner Day Name Dial (250px) -->
+    <div class="day-name-dial clock-element">
+      <div class="ring-back"></div>
+      <div class="ring" id="r1">
+        <h1 class="day-name-preview">DAY NAME</h1>
+        <h2 class="day-name-text">MON TUE WED THU FRI SAT SUN</h2>
+      </div>
+    </div>
+
+    <!-- Center Dial (150px) - Shared between Clock & Stopwatch -->
+    <div class="center-dial" id="center-dial" title="Click to toggle Clock / Stopwatch">
+      <!-- Clock Face Elements -->
+      <div class="clock-center-content">
+        <h1 class="center-preview">HELLO</h1>
+        <div class="head"></div>
+        <div class="torso"></div>
+        <div class="hand-container" id="minutes">
+          <div class="minute-hand"></div>
+        </div>
+        <div class="hand-container" id="hours">
+          <div class="hour-hand"></div>
+        </div>
+        <div class="hand-container" id="seconds">
+          <div class="second-hand"></div>
+        </div>
+      </div>
+
+      <!-- Stopwatch Face Elements -->
+      <div class="stopwatch-center-content" id="sw-center-content" aria-hidden="true">
+        <div class="sw-needle-container" id="sw-needle">
+          <div class="sw-needle"></div>
+        </div>
+        <div class="sw-readout">
+          <span class="sw-tag" id="sw-status-tag">READY</span>
+          <div class="sw-main-time" id="sw-main-time">00:00</div>
+          <div class="sw-sub-time" id="sw-sub-time">.00</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Left Side Ring: Weather -->
+    <div class="side-ring clock-element" id="weather">
+      <div class="fa fa-cloud"></div>
+      <p class="temperature">14&#176;C</p>
+    </div>
+
+    <!-- Right Side Ring: Weekly Step Bars -->
+    <div class="side-ring clock-element" id="steps">
+      <div class="bars">
+        <div class="bar">
+          <div class="day-letter">M</div>
+          <div class="x" id="x1"></div>
+        </div>
+        <div class="bar">
+          <div class="day-letter">T</div>
+          <div class="x" id="x2"></div>
+        </div>
+        <div class="bar">
+          <div class="day-letter">W</div>
+          <div class="x" id="x3"></div>
+        </div>
+        <div class="bar">
+          <div class="day-letter">T</div>
+          <div class="x" id="x4"></div>
+        </div>
+        <div class="bar">
+          <div class="day-letter">F</div>
+          <div class="x" id="x5"></div>
+        </div>
+        <div class="bar">
+          <div class="day-letter">S</div>
+          <div class="x" id="x6"></div>
+        </div>
+        <div class="bar">
+          <div class="day-letter">S</div>
+          <div class="x" id="x7"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Stopwatch Controls & Lap Log Panel -->
+    <div class="sw-panel" id="sw-panel" aria-hidden="true">
+      <div class="sw-controls">
+        <button class="sw-ctrl-btn sw-btn-lap" id="sw-btn-lap" type="button" disabled title="Record Lap (L)">
+          <span class="fa fa-flag"></span>
+          <span>LAP</span>
+        </button>
+        <button class="sw-ctrl-btn sw-btn-start" id="sw-btn-start" type="button" title="Start / Pause (Space)">
+          <span class="fa fa-play" id="sw-start-icon"></span>
+          <span id="sw-start-label">START</span>
+        </button>
+        <button class="sw-ctrl-btn sw-btn-reset" id="sw-btn-reset" type="button" disabled title="Reset (R)">
+          <span class="fa fa-rotate-left"></span>
+          <span>RESET</span>
+        </button>
+      </div>
+
+      <div class="sw-laps-card" id="sw-laps-card">
+        <div class="sw-laps-header">
+          <span>LAP</span>
+          <span>SPLIT</span>
+          <span>TOTAL</span>
+        </div>
+        <div class="sw-laps-list" id="sw-laps-list">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.1.0/jquery.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/lettering.js/0.6.1/jquery.lettering.min.js"></script>
+  <script src="Watch.js"></script>
+</body>
+
+</html>
